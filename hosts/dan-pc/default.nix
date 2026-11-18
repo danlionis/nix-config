@@ -260,4 +260,9 @@
   #   startAgent = true;
   #   agentTimeout = "1h";
   # };
+
+  programs.ausweisapp = {
+    enable = true;
+    openFirewall = true;
+  };
 }
