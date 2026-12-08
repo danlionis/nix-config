@@ -16,7 +16,7 @@ pkgs.writeShellApplication rec {
   ];
 
   text = ''
-    set -euo pipefail
+    set -xeuo pipefail
 
     IFS=$'\n\t'
 
@@ -65,7 +65,10 @@ pkgs.writeShellApplication rec {
         # Try to match the language code, fallback to best audio
         YT_FORMAT="ba[language*='$LANG']/wa[language*='$LANG']/w[language*='$LANG']/worstaudio/worst"
     fi
-    yt-dlp -f "$YT_FORMAT" -x --audio-format wav --audio-quality 0 -o "$RAW_WAV" "$1"
+    echo "$YT_FORMAT"
+    # https://github.com/yt-dlp/yt-dlp/issues/17456#issuecomment-5325954656
+    yt-dlp  -f "$YT_FORMAT" -x --audio-format wav --audio-quality 0 -o "$RAW_WAV" "$1"
+    # yt-dlp --extractor-args 'youtube:player_client=android' -x --audio-format wav --audio-quality 0 -o "$RAW_WAV" "$1"
 
     echo "optimizing audio for whisper..."
     PROC_WAV="audio_proc.wav"
