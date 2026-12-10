@@ -1,7 +1,5 @@
 {
   config,
-  pkgs,
-  lib,
   ...
 }:
 let
@@ -9,11 +7,9 @@ let
   keys = (import ../keys.nix).users;
 in
 {
-  age.secrets."password-hash".file = ../secrets/password-hash;
-
   users.users.dan = {
     isNormalUser = true;
-    hashedPasswordFile = config.age.secrets."password-hash".path;
+    initialPassword = "dan";
     createHome = true;
     extraGroups = ifTheyExist [
       "networkmanager"
@@ -25,7 +21,6 @@ in
       "dialout"
     ];
     openssh.authorizedKeys.keys = keys;
-    # shell = pkgs.nushell;
   };
 
   nix.settings.trusted-users = [
