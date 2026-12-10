@@ -11,6 +11,8 @@ rec {
   work-user = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINXOhKDErZLoBH52A5xOLZwubxA5PTVcOuoKlyUoDvSQ";
   work-host = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDTx9e0NlwJrQEtSlnJ5Uhe1MgKlBFbLXb1fL4uNX9Hb";
 
+  hestia = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK60vvctxSBDCxTFRcbwB3VYTbdceYMC7mzdJk/eMa6d";
+
   users = [
     dan-pc-user
     work-user
@@ -26,7 +28,10 @@ rec {
     work-host
   ];
 
-  servers = [ kronos ];
+  servers = [
+    kronos
+    hestia
+  ];
 
   all = dan-pc ++ work ++ servers;
 }

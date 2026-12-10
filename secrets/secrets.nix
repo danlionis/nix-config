@@ -6,7 +6,10 @@ in
   "restic/paperless-b2-env".publicKeys = keys.users ++ keys.dan-pc ++ [ keys.kronos ];
   "restic/ssh_key".publicKeys = keys.users ++ keys.dan-pc ++ [ keys.kronos ];
 
-  "CLOUDFLARE_DNS_API_TOKEN".publicKeys = keys.users ++ [ keys.kronos ];
+  "CLOUDFLARE_DNS_API_TOKEN".publicKeys = keys.users ++ [
+    keys.kronos
+    keys.hestia
+  ];
 
   "password-hash".publicKeys = keys.all;
 

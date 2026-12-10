@@ -23,7 +23,10 @@
   home = {
     username = lib.mkDefault "dan";
     homeDirectory =
-      if pkgs.stdenv.isDarwin then "/Users/${config.home.username}" else "/home/${config.home.username}";
+      if pkgs.stdenv.hostPlatform.isDarwin then
+        "/Users/${config.home.username}"
+      else
+        "/home/${config.home.username}";
     sessionVariables = {
       FLAKE = "$HOME/nix-config";
     };

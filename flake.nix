@@ -3,7 +3,7 @@
 
   inputs = {
     # Nixpkgs
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
@@ -16,7 +16,7 @@
 
     # # Home manager
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
@@ -135,7 +135,6 @@
       };
 
       deploy.nodes = {
-
         kronos = {
           hostname = "kronos";
           profiles = {
@@ -144,6 +143,19 @@
               path = deploy-rs.lib.aarch64-linux.activate.nixos self.nixosConfigurations.kronos;
               user = "root";
               interactiveSudo = true;
+            };
+          };
+        };
+
+        hestia = {
+          hostname = "hestia";
+          profiles = {
+            system = {
+              # remoteBuild = true;
+              path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.hestia;
+              user = "root";
+              interactiveSudo = true;
+              activationTimeout = 600;
             };
           };
         };

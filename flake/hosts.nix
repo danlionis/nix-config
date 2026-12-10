@@ -35,4 +35,11 @@ builtins.listToAttrs [
     home-manager = true;
     unfree = true;
   })
+
+  (mkNixosHost "hestia" ../hosts/hestia {
+    system = "x86_64-linux";
+    graphical = false;
+    home-manager = false;
+    unfree = true;
+  })
 ]
