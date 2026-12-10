@@ -138,6 +138,7 @@
     brave
     brightnessctl
     firefox
+    google-chrome
     kitty
     libreoffice
     obsidian
