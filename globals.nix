@@ -11,6 +11,7 @@
       backup = "kronos.ts.lionis.net";
       actualbudget = "budget.${lionis}";
       beszel = "beszel.${lionis}";
+      homeassistant = "home.${lionis}";
     };
   };
 }

@@ -22,8 +22,14 @@ in
       "podman"
       "libvirtd"
       "wireshark"
+      "dialout"
     ];
     openssh.authorizedKeys.keys = keys;
     # shell = pkgs.nushell;
   };
+
+  nix.settings.trusted-users = [
+    "dan"
+    "@wheel"
+  ];
 }
