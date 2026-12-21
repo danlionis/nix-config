@@ -174,6 +174,11 @@
     rsync
   ];
 
+  # WARNING: remove if zotero finally updates
+  nixpkgs.config.permittedInsecurePackages = [
+    "firefox-esr-140-bin-unwrapped-140.17.0esr"
+  ];
+
   programs.chromium = {
     enable = true;
     extensions = [

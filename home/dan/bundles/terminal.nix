@@ -54,7 +54,7 @@
       ];
     in
     commonPackages
-    ++ lib.optionals pkgs.stdenv.isLinux linuxPackages
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux linuxPackages
     ++ lib.optionals (pkgs.config.allowUnfree or false) unfreePackages
     ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin darwinPackages;
 

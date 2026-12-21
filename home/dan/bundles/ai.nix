@@ -2,9 +2,9 @@
 let
   sbx = inputs.agent-sandbox.lib.${pkgs.system};
   codex-sandboxed = sbx.mkSandbox {
-    pkg = pkgs.codex;
+    pkg = pkgs.unstable.codex;
     binName = "codex";
-    outName = "codex"; # or whatever alias you'd like
+    outName = "cdx"; # or whatever alias you'd like
     allowedPackages = sbx.commonTools;
     # Uncomment to always work in one directory, wherever you launch from:
     # workspaceDir = "$HOME/projects/my-project";
@@ -48,5 +48,8 @@ let
   };
 in
 {
-  home.packages = [ codex-sandboxed ];
+  home.packages = [
+    codex-sandboxed
+    pkgs.unstable.codex
+  ];
 }
