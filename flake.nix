@@ -4,15 +4,12 @@
   inputs = {
     # Nixpkgs
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
-    # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     impermanence.url = "github:nix-community/impermanence";
-    disko = {
-      url = "github:nix-community/disko";
-    };
+    disko.url = "github:nix-community/disko";
 
     # # Home manager
     home-manager = {
@@ -26,12 +23,6 @@
       url = "github:ryantm/agenix";
     };
 
-    # ghostty = {
-    #   url = "github:ghostty-org/ghostty";
-    #   # inputs.nixpkgs-stable.follows = "nixpkgs";
-    #   # inputs.nixpkgs-unstable.follows = "nixpkgs-unstable";
-    # };
-
     deploy-rs = {
       url = "github:serokell/deploy-rs";
     };
@@ -44,15 +35,6 @@
       url = "github:archie-judd/agent-sandbox.nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-
-    # https://github.com/NixOS/nixpkgs/issues/448779
-    # elephant = {
-    #   url = "github:abenz1267/elephant/v2.17.1";
-    # };
-    # walker = {
-    #   url = "github:abenz1267/walker";
-    #   inputs.elephant.follows = "elephant";
-    # };
 
   };
 
@@ -104,7 +86,7 @@
         }
       );
 
-      nixosConfigurations = import ./flake/hosts.nix {
+      nixosConfigurations = import ./hosts.nix {
         inherit inputs outputs;
         inherit (inputs) nixpkgs-unstable;
         nixpkgs = nixpkgs-stable;

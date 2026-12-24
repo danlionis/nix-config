@@ -5,7 +5,7 @@
   outputs,
 }:
 let
-  mkNixosHost = import ./mkhost.nix {
+  mkNixosHost = import ./utils/mkhost.nix {
     inherit nixpkgs;
     inherit inputs;
     inherit outputs;
@@ -13,30 +13,30 @@ let
 
 in
 builtins.listToAttrs [
-  (mkNixosHost "dan-pc" ../hosts/dan-pc {
+  (mkNixosHost "dan-pc" ./hosts/dan-pc {
     system = "x86_64-linux";
     graphical = true;
     home-manager = true;
     pkgs = nixpkgs;
   })
 
-  (mkNixosHost "kronos" ../hosts/kronos {
+  (mkNixosHost "kronos" ./hosts/kronos {
     system = "aarch64-linux";
     pkgs = nixpkgs;
   })
 
-  (mkNixosHost "vm-aarch64" ../hosts/vm-aarch64 {
+  (mkNixosHost "vm-aarch64" ./hosts/vm-aarch64 {
     system = "aarch64-linux";
   })
 
-  (mkNixosHost "work" ../hosts/work {
+  (mkNixosHost "work" ./hosts/work {
     system = "x86_64-linux";
     graphical = true;
     home-manager = true;
     unfree = true;
   })
 
-  (mkNixosHost "hestia" ../hosts/hestia {
+  (mkNixosHost "hestia" ./hosts/hestia {
     system = "x86_64-linux";
     graphical = false;
     home-manager = false;
