@@ -20,11 +20,6 @@
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
-    nix-darwin = {
-      url = "github:LnL7/nix-darwin";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
     systems.url = "github:nix-systems/default";
 
     agenix = {
@@ -67,7 +62,6 @@
       nixpkgs-stable,
       nixpkgs-unstable,
       disko,
-      nix-darwin,
       home-manager,
       systems,
       agenix,
@@ -114,24 +108,6 @@
         inherit inputs outputs;
         inherit (inputs) nixpkgs-unstable;
         nixpkgs = nixpkgs-stable;
-      };
-
-      # Build darwin flake using:
-      # $ darwin-rebuild build --flake .#dan-mbp
-      darwinConfigurations."dan-mbp" = nix-darwin.lib.darwinSystem {
-        specialArgs = {
-          inherit inputs outputs;
-        };
-        modules = [
-          ./darwin/mbp
-
-          home-manager.darwinModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.users.dan = import ./home/dan/mbp.nix;
-          }
-        ];
       };
 
       deploy.nodes = {
