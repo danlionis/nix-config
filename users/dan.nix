@@ -7,9 +7,12 @@ let
   keys = (import ../keys.nix).users;
 in
 {
+  age.secrets."password-hash".file = ../secrets/password-hash;
+
   users.users.dan = {
     isNormalUser = true;
-    initialPassword = "dan";
+    # initialPassword = "dan";
+    hashedPasswordFile = config.age.secrets."password-hash".path;
     createHome = true;
     extraGroups = ifTheyExist [
       "networkmanager"
